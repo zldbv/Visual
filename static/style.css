@@ -1,0 +1,372 @@
+:root {
+  --bg: #f8fafc;
+  --bg-soft: #ffffff;
+  --card: #ffffff;
+  --card-hover: #ffffff;
+  --card-border: #e2e8f0;
+  --card-border-hover: #cbd5e1;
+  --text: #334155;
+  --text-strong: #0f172a;
+  --muted: #64748b;
+  --accent: #4f46e5;
+  --accent-light: #6366f1;
+  --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+  --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --danger: #ef4444;
+  --warning-text: #b45309;
+  --warning-bg: #fef3c7;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(79, 70, 229, 0.04), transparent 40rem),
+    radial-gradient(circle at 90% 10%, rgba(6, 182, 212, 0.03), transparent 40rem),
+    var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* 统一按钮设计：放弃 999px 大圆角，采用极具科技感的 6px 微圆角 */
+button {
+  border: 1px solid transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: #f1f5f9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+button:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f1f5f9 !important;
+  border-color: transparent !important;
+  color: var(--muted) !important;
+}
+
+button.primary {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+}
+
+button.primary:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+  filter: brightness(1.05);
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--text);
+}
+
+button.ghost:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+code {
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #4f46e5;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.85rem;
+  border: 1px solid #e2e8f0;
+}
+
+.page {
+  width: min(1280px, calc(100vw - 40px));
+  margin: 0 auto;
+  padding: 40px 0 80px;
+}
+
+/* Hero 头部区块 */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #0891b2;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-strong);
+  margin: 0 0 12px 0;
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 面板通用卡片样式 */
+.api-card, .uploader, .panel, .status {
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.api-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+}
+
+.api-card span { color: var(--muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+.api-card code { font-size: 0.95rem; align-self: flex-start; }
+.api-card small { color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+
+/* 上传拖拽区域文字清晰度优化 */
+.uploader {
+  text-align: center;
+  padding: 48px 24px;
+  border-style: dashed;
+  border-width: 2px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.uploader h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; color: var(--text-strong); }
+.uploader p { color: var(--muted); font-size: 0.9rem; margin: 0 0 20px; }
+
+.uploader:hover, .uploader.dragover {
+  border-color: var(--accent-light);
+  background: rgba(79, 70, 229, 0.01);
+}
+
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(79, 70, 229, 0.08);
+  color: #4f46e5;
+  font-size: 1.5rem;
+}
+
+.file-list {
+  margin: 0 auto 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 800px;
+}
+
+.file-chip {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  color: var(--text);
+  background: #f8fafc;
+  font-size: 0.8rem;
+}
+
+/* 状态提示栏 */
+.status {
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  color: #0284c7;
+  background: #f0f9ff;
+  border-color: #bae6fd;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.status.error {
+  color: var(--danger);
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/* 仪表盘主布局 */
+.dashboard {
+  margin-top: 32px;
+}
+
+.section-title, .panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.section-title h2, .panel-head h2 { font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--text-strong); }
+
+/* 概览核心指标卡片 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.metric-card {
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 20px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.metric-card:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+.metric-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.metric-card strong {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.metric-card span {
+  display: block;
+  color: #0284c7;
+  font-size: 0.8rem;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;   /* 增加行高，给英文字母下脚（如 g, p, y）留出空间 */
+  padding-top: 2px;   /* 稍微向下错开，避免拥挤 */
+}
+
+/* 训练模型子面板 */
+.panel {
+  padding: 24px;
+  background: #ffffff;
+  margin-top: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.model-panel {
+  border: 1px solid #e2e8f0;
+}
+
+/* 胶囊圆角也统一为 6px */
+.score-pill {
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  color: #ffffff;
+  background: var(--success-gradient);
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+}
+
+/* 图表双列栅格 */
+.charts {
+  margin-top: 20px;
+  display: grid;
+  gap: 20px;
+}
+.two-cols { grid-template-columns: repeat(2, 1fr); }
+
+/* 彻底去除死黑：改为纯白干净底色 + 浅色显性边框 */
+.chart-card {
+  height: 340px;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px;
+  padding: 16px;
+  background: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.chart-card canvas { width: 100% !important; height: 100% !important; }
+
+/* 警报与异常提示 */
+.warnings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.warning-pill {
+  color: var(--warning-text);
+  background: var(--warning-bg);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.hidden { display: none !important; }
+
+/* 响应式媒体查询优化 */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; gap: 20px; }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .two-cols { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page { padding: 24px 0 48px; }
+  h1 { font-size: 1.75rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .section-title, .panel-head { align-items: flex-start; flex-direction: column; gap: 12px; }
+  button { width: 100%; }
+  .chart-card { height: 280px; }
+}

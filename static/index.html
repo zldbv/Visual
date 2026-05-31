@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YOLO 训练日志可视化分析平台</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Ultralytics YOLO Profiler</p>
+        <h1>上传训练日志，多维指标一网打尽</h1>
+        <p class="subtitle">支持单/多文件 <code>.log</code>、<code>.txt</code> 导入。自动化提取 mAP 精度走势、多损失收敛曲线、参数量与计算量复杂度、单张推理时延及各类别专属精细化指标。</p>
+      </div>
+      <div class="api-card">
+        <span>API ENDPOINT</span>
+        <code>POST /api/upload</code>
+        <small>使用 form-data 格式，接收多个 <code>files</code> 对象输入。</small>
+      </div>
+    </section>
+
+    <section class="uploader" id="dropZone">
+      <input id="fileInput" type="file" accept=".log,.txt,.out" multiple hidden />
+      <div class="upload-icon">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M4 19h16v2H4zm8-17L5.33 11h4V17h5.34v-6h4z"/></svg>
+      </div>
+      <h2>将日志文件拖拽至此区域</h2>
+      <p>或点击此处选择本地文件，支持多个不同模型的日志同步上传对比</p>
+      <button id="pickBtn" type="button">选择日志文件</button>
+      <div id="fileList" class="file-list"></div>
+      <button id="uploadBtn" type="button" class="primary" disabled>解析并生成可视化看板</button>
+    </section>
+
+    <section id="status" class="status hidden"></section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Overview Dashboard</p>
+          <h2>全局模型概览</h2>
+        </div>
+        <button id="clearBtn" type="button" class="ghost">清空面板结果</button>
+      </div>
+      <div id="summaryCards" class="card-grid"></div>
+
+      <div id="comparePanel" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Cross-Model Comparison</p>
+            <h2>多模型横向对比</h2>
+          </div>
+        </div>
+        <div class="charts two-cols">
+          <article class="chart-card"><canvas id="compareAccuracyChart"></canvas></article>
+          <article class="chart-card"><canvas id="compareEfficiencyChart"></canvas></article>
+        </div>
+      </div>
+
+      <div id="modelPanels" class="model-panels"></div>
+    </section>
+  </main>
+
+  <template id="modelPanelTemplate">
+    <article class="panel model-panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow model-source"></p>
+          <h2 class="model-title"></h2>
+        </div>
+        <div class="score-pill"></div>
+      </div>
+      <div class="charts two-cols">
+        <article class="chart-card"><canvas class="metric-chart"></canvas></article>
+        <article class="chart-card"><canvas class="loss-chart"></canvas></article>
+        <article class="chart-card"><canvas class="class-chart"></canvas></article>
+        <article class="chart-card"><canvas class="speed-chart"></canvas></article>
+      </div>
+      <div class="warnings"></div>
+    </article>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
